@@ -20,7 +20,10 @@ class OfficialReferenceCardsTests(unittest.TestCase):
         self.assertIn("casesUrl:",source)
         self.assertNotIn("verified_at:",source)
         self.assertNotIn("judges:[",source)
-        self.assertEqual(source.count("judgesUrl:null"),50)
+        base, special = source.split("export const OBLAST_SPECIAL_COURTS", 1)
+        self.assertEqual(base.count("judgesUrl:null"),50)
+        self.assertIn("judgesUrl:null",special)
+        self.assertEqual(len(re.findall(r'"military-garrison"|"military-appeal"|"arbitration-subject"', special)),6)
         self.assertEqual(len(re.findall(r"slug:'[^']+',name:",source)) +
                          len(re.findall(r'slug:"[^"]+",name:',source)),50)
 
