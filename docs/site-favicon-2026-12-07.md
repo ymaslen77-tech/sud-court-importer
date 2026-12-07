@@ -1,0 +1,3 @@
+# Favicon — 07.12.2026
+
+Фирменный цвет #bd2a32, знак параграфа, квадратные ICO (16/32/48), PNG 120x120, SVG 120x120, apple-touch-icon 180x180. Общая metadata в layout, стабильные корневые URL, robots допускает обход. Источники требований: https://yandex.ru/support/webmaster/ru/search-results/favicon и https://developers.google.com/search/docs/appearance/favicon-in-search. CI проверяет формат и размеры, smoke — содержимое файлов на HTTP и metadata главной страницы. После Deploy проверить HTTPS и запросить переобход главной; показ в выдаче определяется поисковыми системами и не гарантирован. Не менять noindex у непроверенных судебных карточек ради favicon.

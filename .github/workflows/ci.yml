@@ -42,6 +42,8 @@ jobs:
         run: node --test apps/web/tests/moscow-appeal-crosssearch.test.cjs
       - name: Yandex Webmaster and Metrika integration
         run: node --test apps/web/tests/yandex-metrika.test.cjs
+      - name: Validate global favicon files and search metadata
+        run: node --test apps/web/tests/favicon.test.cjs
       - run: pnpm build
       - name: Smoke production Next.js without configured API or PostgreSQL
         env:
@@ -448,6 +450,12 @@ jobs:
           curl --fail --silent --show-error 'http://127.0.0.1:4174/api/v1/courts/search?q=moscow' > /tmp/courts.json
           grep -Fqx '[]' /tmp/courts.json
           curl --fail --silent --show-error http://127.0.0.1:4173/ > /tmp/home.html
+          for icon in favicon.ico favicon.png favicon.svg apple-touch-icon.png; do
+            curl --fail --silent --show-error "http://127.0.0.1:4173/$icon" -o "/tmp/$icon"
+            cmp "apps/web/public/$icon" "/tmp/$icon"
+          done
+          grep -Fq 'href="/favicon.png"' /tmp/home.html
+          grep -Fq 'href="/apple-touch-icon.png"' /tmp/home.html
           grep -Fq 'Правосудие.' /tmp/home.html
           curl --fail --silent --show-error http://127.0.0.1:4173/courts/arbitration > /tmp/arbitration.html
           grep -Fq 'Арбитражные суды России' /tmp/arbitration.html
