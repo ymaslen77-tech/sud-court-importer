@@ -17,10 +17,10 @@ import moscow_research_readiness as readiness
 import ingest_moscow_judge_case_evidence as ingest
 
 class MoscowAllRosterSources(unittest.TestCase):
- def test_single_consistent_34_court_report(self):
+ def test_single_consistent_35_court_report(self):
   report=readiness.readiness()
-  self.assertEqual(report["courtsWithHistoricalPublishedRoster"],34)
-  self.assertEqual(len(report["courtsWithoutFullOfficialRosterInLocalArchive"]),1)
+  self.assertEqual(report["courtsWithHistoricalPublishedRoster"],35)
+  self.assertEqual(len(report["courtsWithoutFullOfficialRosterInLocalArchive"]),0)
   self.assertFalse(report["historicalRosterIsCurrentEmploymentProof"])
   self.assertFalse(report["autoApprovedForPublicRelease"])
   self.assertEqual(report["editoriallyReviewedFullTexts"],0)
