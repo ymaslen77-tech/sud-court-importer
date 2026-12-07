@@ -45,7 +45,7 @@ export default async function SearchPage({searchParams}:Props){
    (!q||[c.name,c.address??'',c.regionName,c.code].some(value=>
        value.toLocaleLowerCase('ru').includes(q.toLocaleLowerCase('ru'))
    ))):[];
- const arbitration=valid&&hasAny?regionalArbitrationSearch(q,kind,region):[];
+ const arbitration=valid&&hasAny?regionalArbitrationSearch(q,kind,region).filter(c=>c.slug!=='arbitration-subject-50'):[];
  const pushkinskyMatch=valid&&hasAny&&(!kind||kind==='general-district')
    &&(!region||region===pushkinskyCourt.region)
    &&(!q||[pushkinskyCourt.name,...pushkinskyCourt.addresses.map(a=>a.value)]

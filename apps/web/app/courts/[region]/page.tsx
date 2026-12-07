@@ -68,6 +68,7 @@ export default async function RegionPage({params,searchParams}:Props){
       <p className="lead">Суды региона с индивидуальными карточками, контактами, сведениями о судьях и ссылками на проверенные первоисточники.</p>
       <p className="court-source">Каталог содержит только подтверждённые и разрешённые к публикации записи, а не все предварительно собранные названия.</p>
       {region==='region-50'?<div className="court-filter-actions">
+        <Link className="button button-outline" href="/courts/moscow-region/directory">Полный перечень судов области →</Link>
         <Link className="button button-red" href="/courts/moscow-region/cases?region=region-50">
          Поиск дел Московской области и Москвы →
         </Link>

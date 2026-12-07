@@ -14,10 +14,11 @@ DOSSIER = ROOT / "apps/web/app/courts/reference/[slug]/page.tsx"
 class MoscowOblastReferenceCoverage(unittest.TestCase):
     def test_official_source_and_observation_dates(self):
         text = SOURCE.read_text(encoding="utf-8")
-        sections = text.split("region:'region-50'")
+        base = text.split("export const OBLAST_SPECIAL_COURTS", 1)[0]
+        sections = base.split("region:'region-50'")
         self.assertEqual(len(sections)-1, 45)
-        self.assertEqual(text.count("sourceUrl:'https://usd--mo.sudrf.ru/modules.php?name=sud'"), 45)
-        self.assertEqual(text.count("observedOn:'2026-11-09'"), 45)
+        self.assertEqual(base.count("sourceUrl:'https://usd--mo.sudrf.ru/modules.php?name=sud'"), 45)
+        self.assertEqual(base.count("observedOn:'2026-11-09'"), 45)
         slugs = re.findall(r'slug:"(.*?)"', text)
         self.assertEqual(len(slugs), len(set(slugs)))
         for item in ("moscow-oblast-court","vidnoe-city-court","dubna-city-court",

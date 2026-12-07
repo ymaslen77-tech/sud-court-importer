@@ -489,12 +489,77 @@ export const OFFICIAL_REFERENCE_COURTS:ReadonlyArray<OfficialReferenceCourt> = [
   }
 ];
 
+// Specialized courts named in the same official regional directory.
+// Kept separate from ordinary general-jurisdiction search.
+export const OBLAST_SPECIAL_COURTS:ReadonlyArray<OfficialReferenceCourt>=
+ ([
+  [
+    "military-appeal-vlasikha",
+    "Апелляционный военный суд",
+    "military-appeal",
+    "143010, Московская обл., г.о. Власиха, ул. Маршала Жукова, 4-е служебное здание",
+    "8 (495) 598-74-29; 8 (495) 221-06-07",
+    "vap@sudrf.ru",
+    "http://vap.sudrf.ru/"
+  ],
+  [
+    "naro-fominsk-garrison-court",
+    "Наро-Фоминский гарнизонный военный суд",
+    "military-garrison",
+    "143301, Московская обл., г. Наро-Фоминск, Кубинское шоссе, д. 6",
+    "8 (49634) 4-38-21",
+    "nfgvs.mo@sudrf.ru",
+    "http://nfgvs.mo.sudrf.ru/"
+  ],
+  [
+    "odintsovo-garrison-court",
+    "Одинцовский гарнизонный военный суд",
+    "military-garrison",
+    "143005, Московская обл., г. Одинцово, ул. Вокзальная, д. 51",
+    "8 (495) 591-23-99",
+    "ogvs.mo@sudrf.ru",
+    "http://ogvs.mo.sudrf.ru/"
+  ],
+  [
+    "reutov-garrison-court",
+    "Реутовский гарнизонный военный суд",
+    "military-garrison",
+    "143968, Московская обл., г. Реутов, ул. Победы, д. 28",
+    "8 (495) 528-74-21",
+    "rgvs.mo@sudrf.ru",
+    "http://rgvs.mo.sudrf.ru/"
+  ],
+  [
+    "solnechnogorsk-garrison-court",
+    "Солнечногорский гарнизонный военный суд",
+    "military-garrison",
+    "141506, Московская обл., г. Солнечногорск, ул. Красноармейская, д. 8",
+    "8 (4962) 67-84-12; 67-84-13; 67-84-14",
+    "sgvs.mo@sudrf.ru",
+    "http://sgvs.mo.sudrf.ru/"
+  ],
+  [
+    "arbitration-subject-50",
+    "Арбитражный суд Московской области",
+    "arbitration-subject",
+    "107053, Москва, просп. Академика Сахарова, д. 18",
+    "8 (499) 975-29-46",
+    "info@asmo.arbitr.ru",
+    "https://asmo.arbitr.ru/"
+  ]
+]).map(([slug,name,kind,address,phone,email,officialUrl])=>({
+ slug,name,kind,address,phone,email,officialUrl,region:'region-50',regionName:'Московская область',
+ sourceUrl:kind==='arbitration-subject'?'https://asmo.arbitr.ru/node/14010':'https://usd--mo.sudrf.ru/modules.php?name=sud',
+ casesUrl:kind==='arbitration-subject'?'https://kad.arbitr.ru/':officialUrl,judgesUrl:null,observedOn:'2026-12-08',
+ competence:kind==='arbitration-subject'?'Экономические споры и иные дела, отнесённые законом к компетенции арбитражных судов. Суд расположен в Москве и обслуживает Московскую область.':kind==='military-appeal'?'Апелляционный пересмотр судебных актов военных судов в пределах установленной законом компетенции.':'Военные дела в пределах установленной федеральным законодательством компетенции гарнизонного суда.'
+ }));
+
 export function officialReferenceCourt(slug:string):OfficialReferenceCourt|undefined {
-  return OFFICIAL_REFERENCE_COURTS.find(c=>c.slug===slug);
+  return [...OFFICIAL_REFERENCE_COURTS,...OBLAST_SPECIAL_COURTS].find(c=>c.slug===slug);
 }
 export function officialReferenceMatches(q:string,kind:string,region:string):OfficialReferenceCourt[] {
   const needle=q.trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
-  return OFFICIAL_REFERENCE_COURTS.filter(c=>
+  return [...OFFICIAL_REFERENCE_COURTS,...OBLAST_SPECIAL_COURTS].filter(c=>
     (!kind||c.kind===kind)&&(!region||c.region===region)&&
     (!needle||[c.name,c.address,c.regionName,c.kind].some(x=>
        x.toLocaleLowerCase('ru').replace(/ё/g,'е').includes(needle))));
