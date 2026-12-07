@@ -85,6 +85,7 @@ export function CourtRichDossier({court}:{court:CourtDossierData}){
   <p>Ниже сохранён состав из официальной публикации{court.judgesPublished?', изменённой '+court.judgesPublished:''}.
   Наличие ФИО в историческом перечне не доказывает полномочия на текущую дату. Известные судьи имеют отдельные справочные досье с источниками; состав из сохранённой выборки не является полным актуальным списком.</p>
   <Roster people={court.judges}/>
+  {court.region==='region-50'?<p><Link href="/courts/moscow-region/judges">Каталог судей Московской области →</Link></p>:null}
   {judgeSource?<p><a href={judgeSource.url} target="_blank" rel="noopener noreferrer">Сверить опубликованный состав ↗</a></p>:null}
  </section>
  <section id="rich-staff" className="court-section">
