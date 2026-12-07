@@ -97,10 +97,10 @@ export default async function OfficialCourtReferencePage({params}:Props){
     <p>Именные сведения не публикуются без отдельной сверки официального состава и оснований полномочий. Наличие ФИО в опубликованной справке ещё не подтверждает действующий статус судьи.</p>
    </div>
    {roster?<div className="court-section">
-    <h3>Опубликованный список судей · {roster.judges.length}</h3>
+    <h3>{roster.coverage==='partial'?'Частичные сведения о судьях':'Опубликованный список судей'} · {roster.judges.length}</h3>
     <p>Дата изменения источника: {roster.sourceLastUpdated}. {roster.note} Наличие имени в перечне не подтверждает текущие полномочия.</p>
     <div className="judge-verified-list">{roster.judges.map(name=><article key={name}><h3>{name}</h3><p>Имя в датированном официальном списке</p></article>)}</div>
-    <a href={roster.sourceUrl} target="_blank" rel="noopener noreferrer">Официальный перечень ↗</a>
+    <a href={roster.sourceUrl} target="_blank" rel="noopener noreferrer">Официальный источник ↗</a>{roster.additionalSourceUrl?<p><a href={roster.additionalSourceUrl} target="_blank" rel="noopener noreferrer">Дополнительная официальная публикация ↗</a></p>:null}
    </div>:null}
    {court.region==='region-50'?<p><Link href="/courts/moscow-region/judges">Каталог судей Московской области →</Link></p>:null}
    {appointments.length?<div className="results">
