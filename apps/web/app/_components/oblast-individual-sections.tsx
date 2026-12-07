@@ -2,14 +2,16 @@ import Link from 'next/link';
 import type {OfficialReferenceCourt} from '../lib/official-reference-courts';
 import {MOSCOW_REGION_CASES} from '../lib/moscow-region-case-index';
 import {OBLAST_PORTAL_EVIDENCE,OBLAST_PORTAL_OBSERVED_ON,OBLAST_DIRECTORY_SOURCE} from '../lib/oblast-portal-evidence';
+import {oblastPublishedRoster} from '../lib/oblast-published-rosters';
 import {CourtDossierCompleteness} from './court-dossier-completeness';
 
 export function OblastIndividualSections({court}:{court:OfficialReferenceCourt}){
  const portal=OBLAST_PORTAL_EVIDENCE[court.slug];
+ const roster=oblastPublishedRoster(court.slug);
  const rows=MOSCOW_REGION_CASES.filter(c=>c.region==='region-50'&&
   (court.kind==='general-regional'||c.courtSlug===court.slug));
  return <>
-  <CourtDossierCompleteness withSources={['identity','contacts','sources',...(rows.length?['cases' as const]:[])]}/>
+  <CourtDossierCompleteness withSources={['identity','contacts','sources',...(rows.length?['cases' as const]:[]),...(roster?['judges' as const]:[])]}/>
   <nav className="court-toc" aria-label="Разделы досье">
    <strong>Содержание</strong><a href="#oblast-contacts">Контакты</a><a href="#oblast-cases">Дела и акты</a>
    <a href="#oblast-judges">Судьи</a><a href="#oblast-staff">Аппарат и режим работы</a>
@@ -19,6 +21,7 @@ export function OblastIndividualSections({court}:{court:OfficialReferenceCourt})
   <section className="court-section" id="oblast-staff">
    <h2>Аппарат, приём граждан и режим работы</h2>
    {portal?.contactNote?<p>{portal.contactNote} <a href={OBLAST_DIRECTORY_SOURCE}>Источник ↗</a></p>:null}
+   {roster?.practical.length?<div className="court-evidence-grid">{roster.practical.map(([label,value])=><article key={label} className="evidence-item"><h3>{label}</h3><p>{value}</p><small><a href={roster.sourceUrl} target="_blank" rel="noopener noreferrer">Сведения в опубликованном источнике ↗</a> · актуальность уточняется</small></article>)}</div>:null}
    <p>Проверенные часы работы подразделений и полный телефонный справочник отдельно не приняты. Уточните режим приёма по опубликованным контактам.</p>
    <a href={portal?.information??court.officialUrl} target="_blank" rel="noopener noreferrer">Официальная информация суда ↗</a>
   </section>

@@ -6,6 +6,7 @@ import {findCategory} from '../../../lib/court-taxonomy';
 import {YandexCourtMap} from '../../../_components/yandex-court-map';
 import {ConstitutionalCourtDossier} from '../../../_components/constitutional-court-dossier';
 import {OblastIndividualSections} from '../../../_components/oblast-individual-sections';
+import {oblastPublishedRoster} from '../../../lib/oblast-published-rosters';
 import {oblastAppointments} from '../../../lib/oblast-judge-appointments';
 import {OBLAST_PORTAL_EVIDENCE} from '../../../lib/oblast-portal-evidence';
 
@@ -30,6 +31,7 @@ export default async function OfficialCourtReferencePage({params}:Props){
  const court=officialReferenceCourt((await params).slug);
  if(!court)notFound();
  if(court.slug==='constitutional-court-rf')return <ConstitutionalCourtDossier/>;
+ const roster=court.region==='region-50'?oblastPublishedRoster(court.slug):undefined;
  const appointments=court.region==='region-50'?oblastAppointments(court.slug):[];
  const portal=court.region==='region-50'?OBLAST_PORTAL_EVIDENCE[court.slug]:undefined;
  return <>
@@ -94,6 +96,13 @@ export default async function OfficialCourtReferencePage({params}:Props){
     <h2>Сведения о составе судей</h2>
     <p>Именные сведения не публикуются без отдельной сверки официального состава и оснований полномочий. Наличие ФИО в опубликованной справке ещё не подтверждает действующий статус судьи.</p>
    </div>
+   {roster?<div className="court-section">
+    <h3>Опубликованный список судей · {roster.judges.length}</h3>
+    <p>Дата изменения источника: {roster.sourceLastUpdated}. {roster.note} Наличие имени в перечне не подтверждает текущие полномочия.</p>
+    <div className="judge-verified-list">{roster.judges.map(name=><article key={name}><h3>{name}</h3><p>Имя в датированном официальном списке</p></article>)}</div>
+    <a href={roster.sourceUrl} target="_blank" rel="noopener noreferrer">Официальный перечень ↗</a>
+   </div>:null}
+   {court.region==='region-50'?<p><Link href="/courts/moscow-region/judges">Каталог судей Московской области →</Link></p>:null}
    {appointments.length?<div className="results">
     <p>Датированные назначения: {appointments.length}. Это выдержки из указов, а не действующий штатный список. Три публикации одного указа не заменяют подтверждение текущих полномочий.</p>
     {appointments.map(a=><article className="result-row" key={a.name+a.date+a.role}>
@@ -104,7 +113,7 @@ export default async function OfficialCourtReferencePage({params}:Props){
     </article>)}
    </div>:null}
    {court.slug==='elektrostal-city-court'?<p>Исторические сведения о руководстве не следует считать текущими: указ № 514 от 27.07.2026 содержит назначение Голочановой Ирины Валерьевны председателем Щёлковского городского суда. <a href="https://pravo.ru/arbitr_practice/order/100154/">Копия указа ↗</a></p>:null}
-   <a className="text-link" href={court.judgesUrl??court.officialUrl} target="_blank" rel="noopener noreferrer">{court.judgesUrl?'Официальный опубликованный список судей ↗':'Официальная страница суда для проверки состава ↗'}</a>
+   <a className="text-link" href={roster?.sourceUrl??court.judgesUrl??court.officialUrl} target="_blank" rel="noopener noreferrer">{roster||court.judgesUrl?'Официальный опубликованный список судей ↗':'Официальная страница суда для проверки состава ↗'}</a>
   </section>
   {court.region==='region-50'?<OblastIndividualSections court={court}/>:null}
   <section className="callout">

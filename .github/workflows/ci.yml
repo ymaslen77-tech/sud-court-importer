@@ -44,6 +44,8 @@ jobs:
         run: node --test apps/web/tests/yandex-metrika.test.cjs
       - name: Validate global favicon files and search metadata
         run: node --test apps/web/tests/favicon.test.cjs
+      - name: Validate dated Moscow Oblast judge rosters
+        run: node --test apps/web/tests/oblast-published-rosters.test.cjs
       - run: pnpm build
       - name: Smoke production Next.js without configured API or PostgreSQL
         env:
