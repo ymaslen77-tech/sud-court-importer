@@ -9,6 +9,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_URL ? 'https://' + process.env.VERCEL_URL : 'http://localhost:4173')),
   title: { default: 'Суды России — информационный правовой портал', template: '%s | Суды России' },
   description: 'Суды Российской Федерации: поиск, официальные контакты, судьи, подсудность, законодательство и судебная практика.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', type: 'image/x-icon', sizes: '16x16 32x32 48x48' },
+      { url: '/favicon.png', type: 'image/png', sizes: '120x120' },
+      { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
+  },
   verification: { google: 'dHpFOFOuBpWYODUqg2yPKa6gNYEMYuN7QJIVZZksDQI' },
   robots: { index: true, follow: true },
 };
