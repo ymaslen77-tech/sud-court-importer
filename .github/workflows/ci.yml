@@ -48,6 +48,8 @@ jobs:
         run: node --test apps/web/tests/oblast-published-rosters.test.cjs
       - name: Validate exact Moscow Oblast directory membership
         run: node --test apps/web/tests/oblast-directory.test.cjs
+      - name: Validate source-bound court office and reception details
+        run: node --test apps/web/tests/oblast-operational-evidence.test.cjs
       - run: pnpm build
       - name: Smoke production Next.js without configured API or PostgreSQL
         env:

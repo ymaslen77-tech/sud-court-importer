@@ -21,3 +21,16 @@ test('special courts do not inherit ordinary district-court search and have cano
  assert.match(read('_components/oblast-special-sections.tsx'),/https:\/\/my.arbitr.ru\//);
  assert.match(read('courts/moscow-region/directory/page.tsx'),/Участки не включаются в число 52 судов/);
 });
+
+test('historical court names route only to existing successor cards, not additional active courts',()=>{
+ const s=load('lib/oblast-court-successions.ts');
+ assert.equal(s.OBLAST_COURT_SUCCESSIONS.length,3);
+ for(const x of s.OBLAST_COURT_SUCCESSIONS){assert.ok(model.OBLAST_DIRECTORY.some(c=>c.slug===x.courtSlug));assert.ok(new URL(x.courtSource).hostname.endsWith('.sudrf.ru'));}
+ assert.equal(s.matchOblastCourtSuccessions('Лотошинский районный суд','','region-50')[0].courtSlug,'volokolamsk-city-court');
+ assert.equal(s.matchOblastCourtSuccessions('Шаховская','','region-50')[0].courtSlug,'volokolamsk-city-court');
+ assert.equal(s.matchOblastCourtSuccessions('Серебряно-Прудский','','')[0].courtSlug,'zaraysk-city-court');
+ assert.equal(s.matchOblastCourtSuccessions('Лотошинский','','moscow').length,0);
+ assert.equal(s.matchOblastCourtSuccessions('Лотошинский','military-garrison','region-50').length,0);
+ assert.equal(s.matchOblastCourtSuccessions('','','region-50').length,0);
+ assert.match(read('search/page.tsx'),/OblastCourtSuccessions rows=\{successionMatches\}/);
+});

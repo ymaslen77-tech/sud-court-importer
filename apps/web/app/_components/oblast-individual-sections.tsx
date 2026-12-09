@@ -2,12 +2,16 @@ import Link from 'next/link';
 import type {OfficialReferenceCourt} from '../lib/official-reference-courts';
 import {MOSCOW_REGION_CASES} from '../lib/moscow-region-case-index';
 import {OBLAST_PORTAL_EVIDENCE,OBLAST_PORTAL_OBSERVED_ON,OBLAST_DIRECTORY_SOURCE} from '../lib/oblast-portal-evidence';
+import {OblastCourtSuccessions} from './oblast-court-successions';
+import {oblastCourtSuccessions} from '../lib/oblast-court-successions';
+import {oblastOperationalEvidence} from '../lib/oblast-operational-evidence';
 import {oblastPublishedRoster} from '../lib/oblast-published-rosters';
 import {CourtDossierCompleteness} from './court-dossier-completeness';
 
 export function OblastIndividualSections({court}:{court:OfficialReferenceCourt}){
  const portal=OBLAST_PORTAL_EVIDENCE[court.slug];
  const roster=oblastPublishedRoster(court.slug);
+ const operational=oblastOperationalEvidence(court.slug);
  const rows=MOSCOW_REGION_CASES.filter(c=>c.region==='region-50'&&
   (court.kind==='general-regional'||c.courtSlug===court.slug));
  return <>
@@ -22,7 +26,16 @@ export function OblastIndividualSections({court}:{court:OfficialReferenceCourt})
    <h2>Аппарат, приём граждан и режим работы</h2>
    {portal?.contactNote?<p>{portal.contactNote} <a href={OBLAST_DIRECTORY_SOURCE}>Источник ↗</a></p>:null}
    {roster?.practical.length?<div className="court-evidence-grid">{roster.practical.map(([label,value])=><article key={label} className="evidence-item"><h3>{label}</h3><p>{value}</p><small><a href={roster.additionalSourceUrl&&court.slug==='kolomna-city-court'?roster.additionalSourceUrl:roster.sourceUrl} target="_blank" rel="noopener noreferrer">Сведения в опубликованном источнике ↗</a> · актуальность уточняется</small></article>)}</div>:null}
-   <p>Проверенные часы работы подразделений и полный телефонный справочник отдельно не приняты. Уточните режим приёма по опубликованным контактам.</p>
+   {operational?<div className="court-section">
+    <h3>Опубликованные контакты и часы приёма</h3>
+    <p>Изменение источника: {operational.sourceLastUpdated}. Проверяйте актуальность перед обращением.</p>
+    {operational.offices.length?<div className="court-evidence-grid">{operational.offices.map(o=><article className="evidence-item" key={o.name}>
+     <h4>{o.name}</h4><p>{o.address}</p><p>{o.phone}</p><p>{o.email}</p><p>Приёмная: {o.reception}</p>
+    </article>)}</div>:null}
+    <dl className="court-facts">{operational.practical.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    <a href={operational.sourceUrl} target="_blank" rel="noopener noreferrer">Официальная публикация ↗</a>
+   </div>:null}
+   <p>Полнота и текущая актуальность часов работы подразделений отдельно не удостоверены. Уточните режим приёма по опубликованным контактам.</p>
    <a href={portal?.information??court.officialUrl} target="_blank" rel="noopener noreferrer">Официальная информация суда ↗</a>
   </section>
   <section className="court-section" id="oblast-filing">
@@ -34,6 +47,7 @@ export function OblastIndividualSections({court}:{court:OfficialReferenceCourt})
    <h2>Территориальная подсудность и мировые участки</h2>
    <p>Точный перечень улиц, домов и участков для этого суда пока не принят. Не определяйте подсудность по одному названию населённого пункта.</p>
    <Link href="/jurisdiction">Проверить правила подсудности →</Link>
+   <OblastCourtSuccessions rows={oblastCourtSuccessions(court.slug)}/>
   </section>
   <section className="court-section" id="oblast-fees">
    <h2>Госпошлина, реквизиты и обжалование</h2>
