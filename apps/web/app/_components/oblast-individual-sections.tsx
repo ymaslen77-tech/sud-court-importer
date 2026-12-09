@@ -21,7 +21,7 @@ export function OblastIndividualSections({court}:{court:OfficialReferenceCourt})
   <section className="court-section" id="oblast-staff">
    <h2>Аппарат, приём граждан и режим работы</h2>
    {portal?.contactNote?<p>{portal.contactNote} <a href={OBLAST_DIRECTORY_SOURCE}>Источник ↗</a></p>:null}
-   {roster?.practical.length?<div className="court-evidence-grid">{roster.practical.map(([label,value])=><article key={label} className="evidence-item"><h3>{label}</h3><p>{value}</p><small><a href={roster.sourceUrl} target="_blank" rel="noopener noreferrer">Сведения в опубликованном источнике ↗</a> · актуальность уточняется</small></article>)}</div>:null}
+   {roster?.practical.length?<div className="court-evidence-grid">{roster.practical.map(([label,value])=><article key={label} className="evidence-item"><h3>{label}</h3><p>{value}</p><small><a href={roster.additionalSourceUrl&&court.slug==='kolomna-city-court'?roster.additionalSourceUrl:roster.sourceUrl} target="_blank" rel="noopener noreferrer">Сведения в опубликованном источнике ↗</a> · актуальность уточняется</small></article>)}</div>:null}
    <p>Проверенные часы работы подразделений и полный телефонный справочник отдельно не приняты. Уточните режим приёма по опубликованным контактам.</p>
    <a href={portal?.information??court.officialUrl} target="_blank" rel="noopener noreferrer">Официальная информация суда ↗</a>
   </section>

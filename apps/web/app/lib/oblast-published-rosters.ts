@@ -1,6 +1,6 @@
 /** Dated court publications, not certified current staff. No personal contacts, 
  * assistants or litigant data. Later appointment events stay in a separate collection. */
-export type OblastPublishedRoster={courtSlug:string;sourceUrl:string;sourceLastUpdated:string;observedOn:string;status:'published_roster_not_live_certification';judges:readonly string[];note:string;practical:readonly (readonly [string,string])[]};
+export type OblastPublishedRoster={courtSlug:string;sourceUrl:string;sourceLastUpdated:string;observedOn:string;status:'published_roster_not_live_certification';coverage?:'published'|'partial';additionalSourceUrl?:string;judges:readonly string[];note:string;practical:readonly (readonly [string,string])[]};
 export const OBLAST_PUBLISHED_ROSTERS:readonly OblastPublishedRoster[]=[
   {
     "courtSlug": "podolsk-city-court",
@@ -242,7 +242,284 @@ export const OBLAST_PUBLISHED_ROSTERS:readonly OblastPublishedRoster[]=[
         "8 (496) 566-80-73"
       ]
     ]
+  },
+  {
+    "courtSlug": "dubna-city-court",
+    "sourceUrl": "https://dubna--mo.sudrf.ru/modules.php?name=information&rid=1",
+    "sourceLastUpdated": "2026-06-24",
+    "observedOn": "2026-12-08",
+    "status": "published_roster_not_live_certification",
+    "coverage": "published",
+    "judges": [
+      "Румянцева Марина Александровна",
+      "Григорашенко Оксана Валентиновна",
+      "Лозовых Ольга Викторовна",
+      "Коротков Артур Юрьевич"
+    ],
+    "note": "Имена судей и председателя в телефонном справочнике. Текущий состав не удостоверен.",
+    "practical": [
+      [
+        "Общий отдел",
+        "8 (496) 214-73-54"
+      ],
+      [
+        "Общественная приёмная",
+        "8 (496) 214-07-58"
+      ],
+      [
+        "Архив и администратор",
+        "8 (496) 212-21-44"
+      ]
+    ]
+  },
+  {
+    "courtSlug": "klin-city-court",
+    "sourceUrl": "https://klin--mo.sudrf.ru/modules.php?name=information&rid=1",
+    "sourceLastUpdated": "2026-04-09",
+    "observedOn": "2026-12-08",
+    "status": "published_roster_not_live_certification",
+    "coverage": "published",
+    "judges": [
+      "Белкина Тамара Александровна",
+      "Кабурневич Алексей Викторович",
+      "Зайцева Ольга Анатольевна",
+      "Колесников Иван Викторович",
+      "Гуськова Юлия Сергеевна",
+      "Кручинина Ксения Павловна",
+      "Воронова Татьяна Михайловна",
+      "Полунина Екатерина Викторовна",
+      "Аррыкова Лилия Демьяновна",
+      "Тютюник Николай Николаевич",
+      "Клочкова Ксения Сергеевна",
+      "Курцева Мария Николаевна"
+    ],
+    "note": "Повторяющиеся имена в разных разделах справочника учтены один раз. Белкина указана председателем на дату источника.",
+    "practical": [
+      [
+        "Режим работы",
+        "Пн–чт 09:00–18:00; пт 09:00–16:45; выходные — сб, вс."
+      ],
+      [
+        "Общий отдел",
+        "8 (496) 242-69-49"
+      ],
+      [
+        "Отдел обеспечения судопроизводства",
+        "8 (496) 242-51-94"
+      ],
+      [
+        "Архив",
+        "8 (496) 242-63-88"
+      ],
+      [
+        "Администратор",
+        "8 (496) 242-14-67"
+      ]
+    ]
+  },
+  {
+    "courtSlug": "kolomna-city-court",
+    "sourceUrl": "https://kolomna--mo.sudrf.ru/modules.php?id=4&name=information",
+    "sourceLastUpdated": "2026-07-02",
+    "observedOn": "2026-12-08",
+    "status": "published_roster_not_live_certification",
+    "coverage": "published",
+    "judges": [
+      "Усанова Анастасия Анатольевна",
+      "Замаховская Анастасия Владимировна",
+      "Жучкова Ольга Юрьевна",
+      "Мелиоранская Анастасия Александровна",
+      "Воронина Анастасия Александровна",
+      "Солдатенкова Виктория Георгиевна",
+      "Сиденко Елена Александровна",
+      "Касьянова Анастасия Сергеевна",
+      "Шевченко Сергей Николаевич",
+      "Синева Ирина Юрьевна",
+      "Беляева Светлана Алексеевна",
+      "Куликова Александра Анатольевна",
+      "Шмакова Светлана Александровна",
+      "Буколова Наталья Александровна"
+    ],
+    "note": "14 имён из отдельного раздела состава суда; совпадают с именными строками телефонного справочника от 21.07.2026. Написание отчества Шмаковой взято из раздела состава, а не из строки с опечаткой.",
+    "practical": [
+      [
+        "Общий отдел",
+        "8 (496) 614-83-71"
+      ],
+      [
+        "Уголовная канцелярия",
+        "8 (496) 612-55-04"
+      ],
+      [
+        "Гражданская канцелярия",
+        "8 (496) 612-24-10"
+      ],
+      [
+        "Архив",
+        "8 (496) 614-32-30"
+      ]
+    ],
+    "additionalSourceUrl": "https://kolomna--mo.sudrf.ru/modules.php?id=8&name=information"
+  },
+  {
+    "courtSlug": "korolev-city-court",
+    "sourceUrl": "https://korolev--mo.sudrf.ru/modules.php?name=information",
+    "sourceLastUpdated": "2026-06-18",
+    "observedOn": "2026-12-08",
+    "status": "published_roster_not_live_certification",
+    "coverage": "published",
+    "judges": [
+      "Артемьева Юлия Александровна",
+      "Михалат Анастасия Сергеевна",
+      "Климанов Евгений Александрович",
+      "Колесникова Татьяна Андреевна",
+      "Семененкова Татьяна Евгеньевна",
+      "Васильева Елена Валериевна",
+      "Касьянов Вячеслав Николаевич",
+      "Громова Наталия Владимировна",
+      "Ефимова Екатерина Альбертовна",
+      "Бортулева Светлана Петровна",
+      "Шорина Ирина Александровна",
+      "Дулкина Татьяна Александровна",
+      "Масленникова Марина Мансуровна"
+    ],
+    "note": "13 имён из справочника; Дулкина дополнительно указана судьёй в отдельной официальной таблице. Сведения личного характера не переносились.",
+    "practical": [
+      [
+        "Общий отдел",
+        "8 (495) 516-00-30"
+      ],
+      [
+        "Гражданская канцелярия",
+        "8 (495) 516-85-91"
+      ],
+      [
+        "Уголовная канцелярия",
+        "8 (495) 516-59-39; 516-02-14"
+      ],
+      [
+        "Архив",
+        "8 (495) 516-02-14"
+      ]
+    ],
+    "additionalSourceUrl": "https://korolev--mo.sudrf.ru/modules.php?name=info_court&rid=8"
+  },
+  {
+    "courtSlug": "domodedovo-city-court",
+    "sourceUrl": "https://domodedovo--mo.sudrf.ru/modules.php?name=information&rid=1",
+    "sourceLastUpdated": "2026-06-26",
+    "observedOn": "2026-12-08",
+    "status": "published_roster_not_live_certification",
+    "coverage": "partial",
+    "judges": [
+      "Пантела Ирина Дмитриевна",
+      "Ильяшенко Евгений Николаевич",
+      "Кобозева Оксана Анатольевна",
+      "Кузнецова Ольга Владимировна",
+      "Немудрова Полина Вадимовна",
+      "Ханси Дина Владимировна",
+      "Верхолетова Анастасия Сираджеддиновна",
+      "Девулина Анна Викторовна",
+      "Князева Дарья Павловна",
+      "Коваленко Виктория Владимировна",
+      "Курочкина Марина Андреевна",
+      "Лебедев Евгений Владимирович",
+      "Мазина Елена Анатольевна",
+      "Никитина Александра Юрьевна",
+      "Рагулина Ольга Борисовна",
+      "Харланова Ольга Николаевна"
+    ],
+    "note": "Частичная подборка именных строк справочника: одна строка без имени, а историческая справка от 25.06.2026 расходится по составу. Князева позднее указана в отдельном событии назначения в областной суд; не утверждаем её нынешнее место службы.",
+    "practical": [
+      [
+        "Общественная приёмная",
+        "8 (496) 793-28-26"
+      ],
+      [
+        "Гражданское делопроизводство",
+        "8 (496) 793-28-27"
+      ],
+      [
+        "Уголовное делопроизводство",
+        "8 (496) 793-28-31"
+      ],
+      [
+        "Выдача гражданских судебных актов",
+        "8 (496) 793-28-23"
+      ],
+      [
+        "Архив уголовных дел и административных правонарушений",
+        "8 (496) 793-28-25"
+      ]
+    ],
+    "additionalSourceUrl": "https://domodedovo--mo.sudrf.ru/modules.php?name=info_court&rid=4"
+  },
+  {
+    "courtSlug": "vidnoe-city-court",
+    "sourceUrl": "https://vidnoe--mo.sudrf.ru/modules.php?id=1&name=information",
+    "sourceLastUpdated": "2026-06-24",
+    "observedOn": "2026-12-08",
+    "status": "published_roster_not_live_certification",
+    "coverage": "partial",
+    "judges": [
+      "Николаев Максим Николаевич",
+      "Стёпина Анна Владимировна",
+      "Юферова Татьяна Валентиновна",
+      "Титов Алексей Николаевич",
+      "Барыкина Ольга Сергеевна",
+      "Пугачева Светлана Владимировна",
+      "Говорухин Демид Валерьевич"
+    ],
+    "note": "Именные строки справочника; есть незаполненная строка и вакансии. Не считаем полным составом.",
+    "practical": [
+      [
+        "Приёмная",
+        "8 (495) 541-43-21"
+      ],
+      [
+        "Гражданская канцелярия, Центральная, 2",
+        "8 (495) 541-43-44"
+      ],
+      [
+        "Гражданская канцелярия, Школьная, 85 А",
+        "8 (495) 541-27-10"
+      ],
+      [
+        "Отдел обеспечения уголовного и административного судопроизводства",
+        "8 (498) 547-61-47"
+      ]
+    ]
+  },
+  {
+    "courtSlug": "mytishchi-city-court",
+    "sourceUrl": "https://mitishy--mo.sudrf.ru/modules.php?id=2&name=information",
+    "sourceLastUpdated": "2026-07-30",
+    "observedOn": "2026-12-08",
+    "status": "published_roster_not_live_certification",
+    "coverage": "partial",
+    "judges": [
+      "Зимина Анжелика Евгеньевна",
+      "Борисик Анна Леонидовна"
+    ],
+    "note": "Только две явно именные судейские строки в опубликованном справочнике. Не полный состав.",
+    "practical": [
+      [
+        "Режим работы",
+        "Пн–чт 09:00–18:00, пт 09:00–16:45; перерыв 13:00–13:45. По средам приёмная не принимает."
+      ],
+      [
+        "Общий отдел",
+        "8 (495) 586-22-44"
+      ],
+      [
+        "Отдел делопроизводства",
+        "8 (495) 586-24-44"
+      ]
+    ]
   }
 ];
 export const oblastPublishedRoster=(slug:string)=>OBLAST_PUBLISHED_ROSTERS.find(r=>r.courtSlug===slug);
 export const normalizeOblastName=(s:string)=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+
+export const oblastFullPublishedRosterCount=()=>OBLAST_PUBLISHED_ROSTERS.filter(r=>r.coverage!=='partial').length;
+export const oblastPartialRosterCount=()=>OBLAST_PUBLISHED_ROSTERS.filter(r=>r.coverage==='partial').length;

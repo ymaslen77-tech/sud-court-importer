@@ -5,6 +5,7 @@ import {officialReferenceCourt} from '../../../lib/official-reference-courts';
 import {findCategory} from '../../../lib/court-taxonomy';
 import {YandexCourtMap} from '../../../_components/yandex-court-map';
 import {ConstitutionalCourtDossier} from '../../../_components/constitutional-court-dossier';
+import {OblastSpecialSections} from '../../../_components/oblast-special-sections';
 import {OblastIndividualSections} from '../../../_components/oblast-individual-sections';
 import {oblastPublishedRoster} from '../../../lib/oblast-published-rosters';
 import {oblastAppointments} from '../../../lib/oblast-judge-appointments';
@@ -31,9 +32,11 @@ export default async function OfficialCourtReferencePage({params}:Props){
  const court=officialReferenceCourt((await params).slug);
  if(!court)notFound();
  if(court.slug==='constitutional-court-rf')return <ConstitutionalCourtDossier/>;
- const roster=court.region==='region-50'?oblastPublishedRoster(court.slug):undefined;
- const appointments=court.region==='region-50'?oblastAppointments(court.slug):[];
- const portal=court.region==='region-50'?OBLAST_PORTAL_EVIDENCE[court.slug]:undefined;
+ const isOblastGeneral=court.region==='region-50'&&(court.kind==='general-regional'||court.kind==='general-district');
+ const isOblastSpecial=court.region==='region-50'&&!isOblastGeneral;
+ const roster=isOblastGeneral?oblastPublishedRoster(court.slug):undefined;
+ const appointments=isOblastGeneral?oblastAppointments(court.slug):[];
+ const portal=isOblastGeneral?OBLAST_PORTAL_EVIDENCE[court.slug]:undefined;
  return <>
   <div className="breadcrumb">
    <Link href="/">Главная</Link><span>/</span>
@@ -46,7 +49,7 @@ export default async function OfficialCourtReferencePage({params}:Props){
    <span className="kicker">Официальные справочные сведения · дата изучения источника {court.observedOn??"27.10.2026"}</span>
    <h1>{court.name}</h1>
    <p className="lead">{court.regionName} · {findCategory(court.kind)?.short}</p>
-   <p className="notice">Это справочная карточка по опубликованному первоисточнику, а не редакционно принятая запись реестра. Перед обращением проверьте актуальность реквизитов на сайте суда. {court.region==='region-50'?'Для Московской области сведения получены из официального перечня Управления Судебного департамента; состав судей, судебные дела, подразделения и изменение адресов требуют отдельной проверки.':''}</p>
+   <p className="notice">Это справочная карточка по опубликованному первоисточнику, а не редакционно принятая запись реестра. Перед обращением проверьте актуальность реквизитов на сайте суда. {isOblastGeneral?'Для Московской области сведения получены из официального перечня Управления Судебного департамента; состав судей, судебные дела, подразделения и изменение адресов требуют отдельной проверки.':''}</p>
   </section>
   <div className="court-detail-grid" id="oblast-contacts">
    <section className="detail-card">
@@ -71,15 +74,16 @@ export default async function OfficialCourtReferencePage({params}:Props){
     <Link className="text-link" href="/jurisdiction">Проверить подсудность →</Link>
    </aside>
   </div>
+  {isOblastSpecial?<p><Link href="/courts/moscow-region/directory">Полный перечень судов области →</Link></p>:null}
   <YandexCourtMap code={'public-'+court.slug} name={court.name} address={court.address}/>
   <section className="section-wrap" id="oblast-cases">
    <div className="section-intro">
     <span className="eyebrow">Дела и судебные решения</span>
     <h2>Официальное судебное делопроизводство</h2>
     <p>Дела и тексты решений не перенесены в нашу базу без индивидуальной проверки. Проверять стадии и результаты нужно по отдельным официальным карточкам, а не по одному названию суда.</p>
-    {court.region==='region-50'?<p>Прямая форма поиска может быть недоступна; проверяйте работу официального сайта.</p>:null}
+    {isOblastGeneral?<p>Прямая форма поиска может быть недоступна; проверяйте работу официального сайта.</p>:null}
     <p><Link href={'/search?region='+encodeURIComponent(court.region)} className="text-link">Поискать сведения на «Судах России» →</Link></p>
-    {court.region==='region-50'?<p><Link className="button button-outline"
+    {isOblastGeneral?<p><Link className="button button-outline"
      href={'/courts/moscow-region/cases?region=region-50&court='+encodeURIComponent('region-50:'+court.slug)}>
      Проверить опубликованные записи и найти официальные дела этого суда →
     </Link></p>:null}
@@ -97,12 +101,12 @@ export default async function OfficialCourtReferencePage({params}:Props){
     <p>Именные сведения не публикуются без отдельной сверки официального состава и оснований полномочий. Наличие ФИО в опубликованной справке ещё не подтверждает действующий статус судьи.</p>
    </div>
    {roster?<div className="court-section">
-    <h3>Опубликованный список судей · {roster.judges.length}</h3>
+    <h3>{roster.coverage==='partial'?'Частичные сведения о судьях':'Опубликованный список судей'} · {roster.judges.length}</h3>
     <p>Дата изменения источника: {roster.sourceLastUpdated}. {roster.note} Наличие имени в перечне не подтверждает текущие полномочия.</p>
     <div className="judge-verified-list">{roster.judges.map(name=><article key={name}><h3>{name}</h3><p>Имя в датированном официальном списке</p></article>)}</div>
-    <a href={roster.sourceUrl} target="_blank" rel="noopener noreferrer">Официальный перечень ↗</a>
+    <a href={roster.sourceUrl} target="_blank" rel="noopener noreferrer">Официальный источник ↗</a>{roster.additionalSourceUrl?<p><a href={roster.additionalSourceUrl} target="_blank" rel="noopener noreferrer">Дополнительная официальная публикация ↗</a></p>:null}
    </div>:null}
-   {court.region==='region-50'?<p><Link href="/courts/moscow-region/judges">Каталог судей Московской области →</Link></p>:null}
+   {isOblastGeneral?<p><Link href="/courts/moscow-region/judges">Каталог судей Московской области →</Link></p>:null}
    {appointments.length?<div className="results">
     <p>Датированные назначения: {appointments.length}. Это выдержки из указов, а не действующий штатный список. Три публикации одного указа не заменяют подтверждение текущих полномочий.</p>
     {appointments.map(a=><article className="result-row" key={a.name+a.date+a.role}>
@@ -115,7 +119,8 @@ export default async function OfficialCourtReferencePage({params}:Props){
    {court.slug==='elektrostal-city-court'?<p>Исторические сведения о руководстве не следует считать текущими: указ № 514 от 27.07.2026 содержит назначение Голочановой Ирины Валерьевны председателем Щёлковского городского суда. <a href="https://pravo.ru/arbitr_practice/order/100154/">Копия указа ↗</a></p>:null}
    <a className="text-link" href={roster?.sourceUrl??court.judgesUrl??court.officialUrl} target="_blank" rel="noopener noreferrer">{roster||court.judgesUrl?'Официальный опубликованный список судей ↗':'Официальная страница суда для проверки состава ↗'}</a>
   </section>
-  {court.region==='region-50'?<OblastIndividualSections court={court}/>:null}
+  {isOblastGeneral?<OblastIndividualSections court={court}/>:null}
+  {isOblastSpecial?<OblastSpecialSections court={court}/>:null}
   <section className="callout">
    <div><span className="eyebrow">Возврат к каталогу</span><h2>Найти другие суды</h2>
     <p>Проверяйте вид суда и его территориальную компетенцию. Судебный регион не всегда совпадает с территорией действия вышестоящей инстанции.</p></div>

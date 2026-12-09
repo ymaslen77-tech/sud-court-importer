@@ -11,9 +11,9 @@ assert.equal((out.diagnostics??[]).filter(d=>d.category===ts.DiagnosticCategory.
 const mod={exports:{}};
 new Function('module','exports',out.outputText)(mod,mod.exports);
 const {OBLAST_PUBLISHED_ROSTERS:rows,oblastPublishedRoster,normalizeOblastName}=mod.exports;
-test('six source-bound dated oblast lists with unique names and valid court slugs',()=>{
- assert.equal(rows.length,6);
- assert.equal(rows.reduce((n,c)=>n+c.judges.length,0),97);
+test('source-bound dated oblast lists and partial publications with unique names and valid court slugs',()=>{
+ assert.equal(rows.length,13);
+ assert.equal(rows.reduce((n,c)=>n+c.judges.length,0),165);
  assert.equal(new Set(rows.map(r=>r.courtSlug)).size,rows.length);
  for(const r of rows){
   assert.ok(read('lib/official-reference-courts.ts').includes('slug:"'+r.courtSlug+'"'));
@@ -21,7 +21,7 @@ test('six source-bound dated oblast lists with unique names and valid court slug
   assert.equal(r.status,'published_roster_not_live_certification');
   assert.match(r.sourceLastUpdated,/^2026-\d\d-\d\d$/);
   assert.ok(new URL(r.sourceUrl).hostname.endsWith('.sudrf.ru'));
-  assert.equal(r.observedOn,'2026-12-07');
+  assert.ok(['2026-12-07','2026-12-08'].includes(r.observedOn));
   assert.ok(r.judges.every(n=>n.split(' ').length>=3&&!/вакансия/i.test(n)));
  }
  assert.equal(oblastPublishedRoster('podolsk-city-court').judges.length,30);
@@ -41,3 +41,5 @@ test('separate dated roster and appointments with source links, no SEO promotion
  assert.match(catalog,/robots:\{index:false,follow:true\}/);
  assert.match(read('courts/[region]/page.tsx'),/\/courts\/moscow-region\/judges/);
 });
+
+test('partial evidence never counts as a published roster',()=>{assert.equal(mod.exports.oblastFullPublishedRosterCount(),10);assert.equal(mod.exports.oblastPartialRosterCount(),3);assert.equal(oblastPublishedRoster('domodedovo-city-court').coverage,'partial');assert.equal(oblastPublishedRoster('mytishchi-city-court').judges.length,2);assert.equal(oblastPublishedRoster('kolomna-city-court').judges.length,14);assert.ok(oblastPublishedRoster('kolomna-city-court').judges.includes('Шмакова Светлана Александровна'));});
