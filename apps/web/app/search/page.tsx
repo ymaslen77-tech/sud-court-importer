@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import type {Metadata} from 'next';
+import {OblastCourtSuccessions} from '../_components/oblast-court-successions';
+import {matchOblastCourtSuccessions} from '../lib/oblast-court-successions';
 import {CourtSearch} from '../_components/court-search';
 import {getCourtsByKind,getRegionCourtsPage,searchCourts,type Court} from '../lib/api';
 import {COURT_KINDS,findCategory} from '../lib/court-taxonomy';
@@ -28,6 +30,7 @@ export default async function SearchPage({searchParams}:Props){
  const region=findRegion(requestedRegion)?requestedRegion:'';
  const valid=(!q||q.length>=2)&&q.length<=100;
  const hasAny=Boolean(q||kind||region);
+ const successionMatches=valid?matchOblastCourtSuccessions(q,kind,region):[];
  const base=region?(region==='moscow'?[]:researchCourtsByRegion(region)):researchRegions().flatMap(r=>researchCourtsByRegion(r.slug));
  // Use the complete official list, not only the twelve manually researched dossiers.
  // MoscowOfficialCourtHref resolves those twelve to their existing detailed pages.
@@ -134,6 +137,7 @@ export default async function SearchPage({searchParams}:Props){
       </Link>)}</div></>
     :<div className="empty-state">В редакционно проверенной базе проекта пока нет полностью принятых карточек по этим условиям. {official.length>0?'Ниже представлены суды с адресами из официальных источников — их реквизиты необходимо перепроверять перед обращением.':arbitration.length>0?'Ниже найден подходящий суд в официальном справочном каталоге.':'Предварительные совпадения показаны ниже, если они доступны.'}</div>}
   </section>
+  <OblastCourtSuccessions rows={successionMatches}/>
   {constitutionalRegionConflict&&constitutionalCourt?<section className="section-wrap" aria-labelledby="constitutional-scope">
     <div className="section-intro">
       <span className="eyebrow">Федеральный суд · не относится к субъекту РФ</span>

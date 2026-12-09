@@ -2,6 +2,8 @@ import Link from 'next/link';
 import type {OfficialReferenceCourt} from '../lib/official-reference-courts';
 import {MOSCOW_REGION_CASES} from '../lib/moscow-region-case-index';
 import {OBLAST_PORTAL_EVIDENCE,OBLAST_PORTAL_OBSERVED_ON,OBLAST_DIRECTORY_SOURCE} from '../lib/oblast-portal-evidence';
+import {OblastCourtSuccessions} from './oblast-court-successions';
+import {oblastCourtSuccessions} from '../lib/oblast-court-successions';
 import {oblastOperationalEvidence} from '../lib/oblast-operational-evidence';
 import {oblastPublishedRoster} from '../lib/oblast-published-rosters';
 import {CourtDossierCompleteness} from './court-dossier-completeness';
@@ -45,6 +47,7 @@ export function OblastIndividualSections({court}:{court:OfficialReferenceCourt})
    <h2>Территориальная подсудность и мировые участки</h2>
    <p>Точный перечень улиц, домов и участков для этого суда пока не принят. Не определяйте подсудность по одному названию населённого пункта.</p>
    <Link href="/jurisdiction">Проверить правила подсудности →</Link>
+   <OblastCourtSuccessions rows={oblastCourtSuccessions(court.slug)}/>
   </section>
   <section className="court-section" id="oblast-fees">
    <h2>Госпошлина, реквизиты и обжалование</h2>
