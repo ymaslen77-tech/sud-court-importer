@@ -7,6 +7,8 @@ import {findRegion} from '../../lib/regions';
 import {regionalArbitrationCourts,regionalArbitrationHref} from '../../lib/regional-arbitration';
 import {pushkinskyCourt} from '../../lib/court-rich-records';
 import {OFFICIAL_REFERENCE_COURTS} from '../../lib/official-reference-courts';
+import {oblastPublishedRoster,oblastFullPublishedRosterCount} from '../../lib/oblast-published-rosters';
+import {OBLAST_PORTAL_EVIDENCE} from '../../lib/oblast-portal-evidence';
 
 type Props = {
   params:Promise<{region:string}>;
@@ -65,6 +67,15 @@ export default async function RegionPage({params,searchParams}:Props){
       <h1>Суды: {label}</h1>
       <p className="lead">Суды региона с индивидуальными карточками, контактами, сведениями о судьях и ссылками на проверенные первоисточники.</p>
       <p className="court-source">Каталог содержит только подтверждённые и разрешённые к публикации записи, а не все предварительно собранные названия.</p>
+      {region==='region-50'?<div className="court-filter-actions">
+        <Link className="button button-outline" href="/courts/moscow-region/directory">Полный перечень судов области →</Link>
+        <Link className="button button-red" href="/courts/moscow-region/cases?region=region-50">
+         Поиск дел Московской области и Москвы →
+        </Link>
+        <Link className="button button-outline" href="/courts/moscow-region/judges">Судьи области · {oblastFullPublishedRosterCount()+1} датированных перечней →</Link>
+        <a className="button button-outline" target="_blank" rel="noopener noreferrer"
+         href="https://usd--mo.sudrf.ru/modules.php?name=sud">Официальный список областных судов ↗</a>
+      </div>:null}
     </section>
     <section className="section-wrap">
       <div className="section-intro">
@@ -97,11 +108,11 @@ export default async function RegionPage({params,searchParams}:Props){
       <div className="section-intro">
         <span className="eyebrow">Контакты по официальным судебным источникам</span>
         <h2 id="official-regional-references">Суды с адресами и отдельными карточками: {officialReferences.length}</h2>
-        <p>Для этих судов опубликованы адрес, телефон, электронная почта, карта и прямые ссылки на официальные сервисы дел. Актуальность и состав судей требуют отдельной редакционной проверки.</p>
+        <p>Для этих судов опубликованы адрес, телефон, электронная почта и карта. {region==='region-50'?`Прямые адреса разделов делопроизводства найдены для ${Object.keys(OBLAST_PORTAL_EVIDENCE).length} судов области в опубликованных официальных страницах; их текущая доступность не удостоверена.`:'Доступность официальных разделов делопроизводства требует проверки.'} В остальных карточках есть переход на официальный сайт. Актуальность реквизитов и состав судей требуют отдельной проверки.</p>
       </div>
       <div className="results">{officialReferences.map(c=>
         <Link className="result-row" key={c.slug} href={'/courts/reference/'+c.slug}>
-          <span><strong>{c.name}</strong><small>{c.address} · {c.phone}</small><small>Официальный первоисточник · справочная карточка</small></span>
+          <span><strong>{c.name}</strong><small>{c.address} · {c.phone}</small><small>Официальный первоисточник · индивидуальное досье{c.region==='region-50'&&oblastPublishedRoster(c.slug)?(oblastPublishedRoster(c.slug)?.coverage==='partial'?' · частичные кадровые сведения':' · опубликованный состав судей'):''}{c.region==='region-50'&&OBLAST_PORTAL_EVIDENCE[c.slug]?' · опубликованный адрес делопроизводства':''}</small></span>
           <span aria-hidden="true">↗</span>
         </Link>
       )}</div>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
+import {notFound,permanentRedirect} from 'next/navigation';
 import type {Metadata} from 'next';
 import {getCourt,safeOfficialUrl,type CourtDetail} from '../../../lib/api';
 import {VerifiedCourtMap} from '../../../_components/verified-court-map';
@@ -39,6 +39,7 @@ const changes:Record<string,string>={
 
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const p=await params;
+ if(p.region==='region-50'&&p.court==='arbitration-subject-50')return {title:'Арбитражный суд Московской области',robots:{index:false,follow:true},alternates:{canonical:'/courts/reference/arbitration-subject-50'}};
  if(p.region===pushkinskyCourt.region&&p.court===pushkinskyCourt.slug)return {
    title:pushkinskyCourt.name+' — судьи, состав, адреса, дела и подача документов',
    description:'Официальные источники, два здания, справочник отделов, опубликованные судьи и основания назначения, поиск дел и территориальная подсудность.',
@@ -100,6 +101,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 
 export default async function CourtPage({params}:Props){
  const p=await params;
+ if(p.region==='region-50'&&p.court==='arbitration-subject-50')permanentRedirect('/courts/reference/arbitration-subject-50');
  if(p.region===pushkinskyCourt.region&&p.court===pushkinskyCourt.slug)
    return <CourtRichDossier court={pushkinskyCourt}/>;
  if(p.court==='arbitration-district-north-caucasus'&&regionalArbitrationCourt(p.region,p.court))
